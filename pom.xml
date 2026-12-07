@@ -5,7 +5,7 @@
     <parent>
         <groupId>org.kiwiproject</groupId>
         <artifactId>kiwi-parent</artifactId>
-        <version>3.0.46</version>
+        <version>3.0.47</version>
     </parent>
 
     <artifactId>dynamodb-leader-latch</artifactId>
@@ -30,13 +30,13 @@
     <properties>
 
         <!-- Versions for required dependencies -->
-        <kiwi.version>5.4.1</kiwi.version>
-        <kiwi-bom.version>3.3.6</kiwi-bom.version>
+        <kiwi.version>5.5.0</kiwi.version>
+        <kiwi-bom.version>3.3.7</kiwi-bom.version>
         <aws-sdk.version>2.59.3</aws-sdk.version>
         <dynamodb-lock-client.version>1.5.0</dynamodb-lock-client.version>
 
         <!-- Versions for test dependencies -->
-        <kiwi-test.version>4.3.0</kiwi-test.version>
+        <kiwi-test.version>4.4.0</kiwi-test.version>
         <dynamodb-local.version>3.3.2</dynamodb-local.version>
         <log4j.version>2.26.1</log4j.version>
 
