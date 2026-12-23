@@ -36,7 +36,6 @@
         <dynamodb-lock-client.version>1.5.0</dynamodb-lock-client.version>
 
         <!-- Versions for test dependencies -->
-        <kiwi-test.version>4.4.0</kiwi-test.version>
         <dynamodb-local.version>3.3.2</dynamodb-local.version>
         <log4j.version>2.26.1</log4j.version>
 
@@ -75,12 +74,6 @@
                 <groupId>org.kiwiproject</groupId>
                 <artifactId>kiwi</artifactId>
                 <version>${kiwi.version}</version>
-            </dependency>
-
-            <dependency>
-                <groupId>org.kiwiproject</groupId>
-                <artifactId>kiwi-test</artifactId>
-                <version>${kiwi-test.version}</version>
             </dependency>
 
             <dependency>
@@ -156,12 +149,6 @@
         <dependency>
             <groupId>org.apache.logging.log4j</groupId>
             <artifactId>log4j-to-slf4j</artifactId>
-            <scope>test</scope>
-        </dependency>
-
-        <dependency>
-            <groupId>org.kiwiproject</groupId>
-            <artifactId>kiwi-test</artifactId>
             <scope>test</scope>
         </dependency>
 
