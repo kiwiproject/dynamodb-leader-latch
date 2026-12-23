@@ -66,6 +66,9 @@ class FakeLockGateway implements LockGateway {
         });
     }
 
+    // The timeout is only a backstop for the simulated hung release. The test always opens the gate, and this runs
+    // on the latch's own thread, so a timed-out wait could not fail the test anyway.
+    @SuppressWarnings("ResultOfMethodCallIgnored")
     private static void awaitGate(CountDownLatch gate) {
         try {
             gate.await(30, TimeUnit.SECONDS);
