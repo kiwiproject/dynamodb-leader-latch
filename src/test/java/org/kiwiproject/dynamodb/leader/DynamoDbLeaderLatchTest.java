@@ -679,6 +679,9 @@ class DynamoDbLeaderLatchTest {
                 // nothing to do
             }
 
+            // The timeout is only a backstop, and this runs on the latch's own thread, so a timed-out wait could not
+            // fail the test anyway.
+            @SuppressWarnings("ResultOfMethodCallIgnored")
             @Override
             public void notLeader() {
                 try {
