@@ -2,6 +2,7 @@ package org.kiwiproject.dynamodb.leader;
 
 import static java.util.Objects.nonNull;
 
+import org.jspecify.annotations.NonNull;
 import org.junit.jupiter.api.extension.AfterAllCallback;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
@@ -32,7 +33,7 @@ class DynamoDbLocalExtension implements BeforeAllCallback, AfterAllCallback {
     private static int port;
 
     @Override
-    public void beforeAll(ExtensionContext context) throws Exception {
+    public void beforeAll(@NonNull ExtensionContext context) throws Exception {
         port = freePort();
         server = ServerRunner.createServerFromCommandLineArgs(new String[]{"-inMemory", "-port", String.valueOf(port)});
         server.start();
@@ -54,7 +55,7 @@ class DynamoDbLocalExtension implements BeforeAllCallback, AfterAllCallback {
     }
 
     @Override
-    public void afterAll(ExtensionContext context) throws Exception {
+    public void afterAll(@NonNull ExtensionContext context) throws Exception {
         if (nonNull(server)) {
             server.stop();
         }
