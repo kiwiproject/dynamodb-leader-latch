@@ -59,6 +59,8 @@ class DynamoDbLeaderLatchIntegrationTest {
         return latches.stream().filter(DynamoDbLeaderLatch::hasLeadership).toList();
     }
 
+    // newLatch() registers each latch so that tearDown() closes it
+    @SuppressWarnings("resource")
     @Test
     void shouldElectExactlyOneLeaderAndNeverHaveTwo() {
         var a = newLatch("a");
@@ -89,6 +91,8 @@ class DynamoDbLeaderLatchIntegrationTest {
         );
     }
 
+    // newLatch() registers each latch so that tearDown() closes it
+    @SuppressWarnings("resource")
     @Test
     void shouldFailOverAfterGracefulLeaderShutdown() {
         newLatch("a");

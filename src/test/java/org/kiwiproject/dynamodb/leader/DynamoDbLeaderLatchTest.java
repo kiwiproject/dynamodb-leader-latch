@@ -21,8 +21,6 @@ import org.kiwiproject.dynamodb.leader.WhenLeaderResult.ActionFailed;
 import org.kiwiproject.dynamodb.leader.WhenLeaderResult.RanAsLeader;
 import org.kiwiproject.dynamodb.leader.WhenLeaderResult.SkippedNotLeader;
 
-import software.amazon.awssdk.services.dynamodb.DynamoDbClient;
-
 import java.time.Duration;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -86,6 +84,8 @@ class DynamoDbLeaderLatchTest {
 
         private final LeaderLatchConfiguration config = LeaderLatchConfiguration.forTable("t");
 
+        // The constructors throw, so there is nothing to close
+        @SuppressWarnings("resource")
         @Test
         void shouldRejectBlankLeadershipKeyAndParticipantId() {
             assertAll(
@@ -98,6 +98,8 @@ class DynamoDbLeaderLatchTest {
             );
         }
 
+        // The constructors throw, so there is nothing to close
+        @SuppressWarnings("resource")
         @Test
         void shouldRejectNullArguments() {
             assertAll(
@@ -108,7 +110,7 @@ class DynamoDbLeaderLatchTest {
                             .isThrownBy(() -> new DynamoDbLeaderLatch(config, "key", "id", null))
                             .withMessage("gatewayFactory must not be null"),
                     () -> assertThatIllegalArgumentException()
-                            .isThrownBy(() -> new DynamoDbLeaderLatch((DynamoDbClient) null, config, "key", "id"))
+                            .isThrownBy(() -> new DynamoDbLeaderLatch(null, config, "key", "id"))
                             .withMessage("dynamoDbClient must not be null"),
                     () -> assertThatIllegalArgumentException()
                             .isThrownBy(() -> latch.addListener(null))
@@ -135,6 +137,8 @@ class DynamoDbLeaderLatchTest {
             assertThat(latch.start()).isInstanceOf(StartResult.AlreadyStarted.class);
         }
 
+        // The latch never starts because its gateway cannot be created, so it holds nothing to close
+        @SuppressWarnings("resource")
         @Test
         void shouldReturnFailedWhenGatewayCannotBeCreated() {
             var failure = new IllegalStateException("boom");
